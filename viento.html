@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Portus – previsión de viento</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        /* NAGŁÓWEK + MENU */
+        header {
+            background-color: #004f7c;
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .topbar {
+            max-width: 1210px;
+            margin: 0 auto;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* PROSTA RESPONSYWNOŚĆ MENU */
+        @media (max-width: 600px) {
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 8px;
+            }
+        }
+
+        /* TYTUŁ STRONY */
+        .page-title {
+            text-align: center;
+            margin: 15px 10px 0;
+            font-size: 1.4rem;
+        }
+
+        /* KONTENER Z WIDGETEM */
+        .widget-container {
+            max-width: 1210px;
+            margin: 15px auto 20px;
+            background: #fff;
+            padding: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        /* RESPONSYWNY IFRAME */
+        .iframe-wrapper {
+            position: relative;
+            width: 100%;
+            /* 738 / 1210 ≈ 0.61 → 61% */
+            padding-top: 61%;
+            overflow: hidden;
+        }
+        .iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0 10px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="topbar">
+        <div class="logo">Portus – VIENTO
+		
+		</div>
+        <nav>
+            <ul>
+                <li><a href="#port-glowny">Gijón - Musel</a></li>
+                
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<h1 class="page-title" id="port-glowny">Prevision de viento – Gijón Musel </h1>
+
+<div class="widget-container">
+    <div class="iframe-wrapper">
+        <iframe
+            src="https://portus.puertos.es/PortusData/predChart?code=121035012&var=WindSpeed&dirVar=WindDir180&int=default&locale=es&scroll=true"
+            frameborder="0">
+        </iframe>
+    </div>
+</div>
+
+<div class="topbar">
+    <div class="topbar-title">Viento – pantalla completa</div>
+    <button class="btn-back" onclick="location.href='index.html'">
+        VOLVER
+    </button>
+</div>
+
+
+</body>
+</html>
